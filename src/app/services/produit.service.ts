@@ -14,7 +14,8 @@ const httpOptions = {
   providedIn: 'root',
 })
 export class ProduitService {
-  produits!: Produit[]; //un tableau de Produit
+  apiURL: string = 'http://localhost:8090/produits/api';
+  produits!: Produit[]; 
   produit!: Produit;
   categories!: Categorie[];
 
@@ -37,16 +38,6 @@ export class ProduitService {
     const url = `${environment.apiURL}/${id}`;
     return this.http.get<Produit>(url);
   }
-
-  listeCategories():Observable<Categorie[]>{
-    return this.http.get<Categorie[]>(environment.apiURL+"/cat");
-  }
-
-
-  consulterCategorie(id: number): Categorie {
-    return this.categories.find((cat) => cat.idCat == id)!;
-  }
-
   updateProduit(prod: Produit): Observable<Produit> {
     return this.http.put<Produit>(environment.apiURL, prod, httpOptions);
   }
